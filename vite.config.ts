@@ -1,0 +1,27 @@
+import path from 'path';
+import { defineConfig, loadEnv } from 'vite';
+import { fileURLToPath } from 'url';
+// Fix: Import process to provide types for process.cwd()
+import process from 'process';
+
+// Fix: Define __dirname in ES module scope.
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default defineConfig(({ mode }) => {
+  // Load env file based on `mode` in the current working directory.
+  const env = loadEnv(mode, process.cwd(), '');
+
+  return {
+    base: './', // Use relative paths for assets
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      }
+    },
+    define: {
+      // Expose env variables to the client
+      'process.env.API_KEY': JSON.stringify(env.API_KEY)
+    }
+  };
+});
