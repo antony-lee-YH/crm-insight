@@ -172,7 +172,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
 
                     return (
                       <div className="mt-1 text-sm text-slate-600">
-                        For more email marketing performance, visit:{" "}
+                        For more information, visit:{" "}
                         <a 
                           href={href} //用上面組好的 href
                           target="_blank"
