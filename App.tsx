@@ -131,7 +131,8 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const fetchUser = async () => {
-      let rawAccount = 'ABCDE\\B12345'; 
+      // let rawAccount = 'ABCDE\\B12345'; //OA 帳號改這裡，Default 是 ABCDE\\B12345，改成下面這樣。
+      let rawAccount = 'ASUS Antony Lee';
       if (window.authenticatedUserName && window.authenticatedUserName.trim() !== '') {
         rawAccount = window.authenticatedUserName.trim();
       } else if (window.aistudio && typeof window.aistudio.getAuthenticatedUser === 'function') {
