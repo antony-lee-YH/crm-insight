@@ -69,6 +69,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
     apiResponse.dataframe.length > 0 && 
     apiResponse.is_chit_chat !== true;
 
+  // mapping 表: select_table -> Dashboard Category
+  const tableToParams : Record<string, { category?: string, keyword?: string }> = {
+    member_product_profile:     { category: 'CRM'},
+    product_registration_rate:  { category: 'CRM'},
+    product_registration_num:   { category: 'CRM'},
+    edm_conversion: { keyword: 'OCM'},
+    edm_filter:     { keyword: 'OCM'},
+    edm_url_clicks: { keyword: 'OCM'},
+    // 未來新增的對應關係，填在此處。
+  };
+
   return (
     <div className={`flex items-start gap-3 ${isUser ? 'justify-end' : ''} w-full min-w-0`}>
       {!isUser && (
@@ -134,7 +145,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
               {(apiResponse.out_of_scope_reason || 
                 (apiResponse.select_table && (() => {
                   const tableStr = String(apiResponse.select_table || '').toLowerCase();
-                  return ['edm_conversion', 'edm_filter', 'edm_url_clicks'].some(s => tableStr.includes(s.toLowerCase()));
+                  return Object.keys(tableToParams).some(key => tableStr.includes(key));
                 })())) && (
                 <div className="w-full flex gap-3 items-start py-3 border-l-4 border-teal-500 bg-slate-50 rounded-r-2xl px-4 animate-in fade-in slide-in-from-left-2 duration-300">
                   <div className="text-teal-600 flex-shrink-0 mt-0.5">
@@ -149,12 +160,21 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
                     )}
                     {apiResponse.select_table && (() => {
                       const tableStr = String(apiResponse.select_table || '').toLowerCase();
-                      return ['edm_conversion', 'edm_filter', 'edm_url_clicks'].some(s => tableStr.includes(s.toLowerCase()));
-                    })() && (
+
+                      const matchedKey = Object.keys(tableToParams).find(key => tableStr.includes(key));
+                      if (!matchedKey) return null;
+
+                      const matched = tableToParams[matchedKey];
+                      const params = new URLSearchParams();
+                      if (matched.category) params.set('cbCategory', matched.category);
+                      if (matched.keyword) params.set('tbkeyword', matched.keyword);
+                      const href = `https://dv.asus.com/Dashboard.aspx?${params.toString()}`;
+
+                    return (
                       <div className="mt-1 text-sm text-slate-600">
                         For more email marketing performance, visit:{" "}
                         <a 
-                          href={`https://dv.asus.com/Dashboard.aspx?cbCategory=CRM${apiResponse.keyword ? `&tbkeyword=${encodeURIComponent(apiResponse.keyword)}` : ''}${apiResponse.category ? `&cbCategory=${encodeURIComponent(apiResponse.category)}` : ''}`}
+                          href={href} //用上面組好的 href
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-teal-600 hover:text-teal-700 font-semibold underline inline-flex items-center gap-1"
@@ -165,10 +185,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
                           </svg>
                         </a>
                       </div>
-                    )}
+                    );
+                    })()}
                   </div>
                 </div>
-              )}
+                )
+              }
 
               {showDownloadButton && (
                 <div className="pt-1">
