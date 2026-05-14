@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Insight</title>
+    <!-- Importing Inter and Noto Sans TC for a professional modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<style>
+  html {
+    font-size: 15.5px; 
+  }
+  body {
+    font-family: 'Inter', 'Noto Sans TC', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.02em;
+    line-height: 1.6;
+  }
+  html, body, #root { 
+    height: 100% !important; 
+    width: 100% !important;
+    margin: 0 !important; 
+    padding: 0 !important; 
+    overflow: hidden !important; 
+  }
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "url": "https://aistudiocdn.com/url@^0.11.4",
+    "process": "https://aistudiocdn.com/process@^0.11.10"
+  }
+}
+</script>
+  <script type="module" crossorigin src="./assets/index-20260514.js"></script>
+</head>
+  <body class="bg-white text-slate-800 w-full h-full overflow-hidden">
+    <div id="root" class="h-full w-full"></div>
+  </body>
+</html>
