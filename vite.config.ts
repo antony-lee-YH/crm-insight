@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         output: {
-          entryFileNames: `index-${dateStr}.js`,
+          entryFileNames: `assets/index-${dateStr}.js`,
         }
       }
     }
