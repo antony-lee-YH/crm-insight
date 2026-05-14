@@ -41,8 +41,13 @@ View your app in AI Studio: https://ai.studio/apps/drive/1IGe5VkiAjNbeUPtUiMiPuK
     npm run dev
     ```
 3. **Build the app:**
+   Using Dev:
    ```bash
    npm run build:dev
+   ```
+   Using Prod:
+   ```bash
+   npm run build:prod
    ```
 
 Your application should now be running at `http://localhost:5173` (or another port specified by Vite).

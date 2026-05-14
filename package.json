@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:dev": "vite build --mode dev",
+    "build:dev": "vite build --mode dev --outDir dist_dev",
+    "build:prod": "vite build --mode prod --outDir dist_prod",
     "preview": "vite preview",
     "lint": "tsc --noEmit"
   },
