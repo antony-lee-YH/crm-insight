@@ -37,11 +37,12 @@ export interface ChatHistoryTurn {
   is_chit_chat?: boolean;
 }
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // Fetches the user's session history.
 export async function getSessionHistory(adIdentify: string): Promise<ChatSession[]> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/session_history';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/session_history';  //部屬至Dev用這個
+  const API_ENDPOINT = `${BASE_URL}/v1/session_history`;
+
   try {
     const response = await fetch(API_ENDPOINT, {
       method: 'POST',
@@ -82,8 +83,7 @@ export async function getSessionHistory(adIdentify: string): Promise<ChatSession
 
 // Fetches a batch of chat history for a given session.
 export async function getChatHistory(adIdentify: string, sessionId: string, chatId: number | null): Promise<ChatHistoryTurn[]> {
-    // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/chat_history';
-    const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/chat_history'; //部屬至Dev用這個
+    const API_ENDPOINT = `${BASE_URL}/v1/chat_history`;
     const requestBody: { ad_identify: string; session_id: string; chat_id?: number | null; action_type: string } = {
         ad_identify: adIdentify,
         session_id: sessionId,
@@ -113,8 +113,7 @@ export async function getChatHistory(adIdentify: string, sessionId: string, chat
 
 // Deletes a specific session.
 export async function deleteSession(adIdentify: string, sessionId: string): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/delete_session';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/delete_session'; //部屬至Dev用這個
+  const API_ENDPOINT = `${BASE_URL}/v1/delete_session`;
   try {
     const response = await fetch(API_ENDPOINT, {
       method: 'POST',
@@ -137,8 +136,7 @@ export async function deleteSession(adIdentify: string, sessionId: string): Prom
 
 // Renames a specific session title.
 export async function renameSession(adIdentify: string, sessionId: string, newTitle: string): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/rename_title';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/rename_title'; //部屬至Dev用這個
+  const API_ENDPOINT = `${BASE_URL}/v1/rename_title`;
   try {
     const response = await fetch(API_ENDPOINT, {
       method: 'POST',
@@ -163,8 +161,7 @@ export async function renameSession(adIdentify: string, sessionId: string, newTi
 
 // New function to upload an image file and get a public URL.
 export async function uploadImage(file: File, adIdentify: string, sessionId: string, chatId: number): Promise<{ public_url: string }> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/upload_img';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/upload_img'; //部屬至Dev用這個
+  const API_ENDPOINT = `${BASE_URL}/v1/upload_img`;
   const formData = new FormData();
   formData.append('file', file);
   formData.append('ad_identify', adIdentify);
@@ -345,8 +342,8 @@ export async function streamCRMDataWithImage(
   signal?: AbortSignal,
   sourceType?: string
 ): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/img_flow_streaming';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/img_flow_streaming'; //部屬至Dev用這個
+
+  const API_ENDPOINT = `${BASE_URL}/v1/img_flow_streaming`;
   const requestBody: any = {
     ad_identify: adIdentify,
     question: question,
@@ -396,8 +393,8 @@ export async function streamCRMData(
   signal?: AbortSignal,
   sourceType?: string
 ): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/chat_flow_streaming';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/chat_flow_streaming';  //部屬至Dev用這個
+
+  const API_ENDPOINT = `${BASE_URL}/v1/chat_flow_streaming`;
   const requestBody: any = {
     ad_identify: adIdentify,
     question: question,
@@ -447,9 +444,8 @@ export async function sendFeedback(
   feedback: string,
   adIdentify: string,
 ): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/feedback';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/feedback'; //部屬至Dev用這個
-  
+
+  const API_ENDPOINT = `${BASE_URL}/v1/feedback`;
   const requestBody = {
     session_id: sessionId,
     chat_id: chatId, 
@@ -493,9 +489,8 @@ export async function sendWebFeedback(
   category: string[],
   feedback: string
 ): Promise<void> {
-  // const API_ENDPOINT = 'https://dev-aocc-crm-insight-demo.azurewebsites.net/v1/web_feedback';
-  const API_ENDPOINT = 'https://aocc-crm-insight.azurewebsites.net/v1/web_feedback'; //部屬至Dev用這個
-  
+
+  const API_ENDPOINT = `${BASE_URL}/v1/web_feedback`;
   const requestBody = {
     ad_identify: adIdentify,
     star: star,
