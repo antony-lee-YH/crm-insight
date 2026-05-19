@@ -353,7 +353,7 @@ export async function streamCRMDataWithImage(
     session_title: sessionTitle,
     chat_id: (chatId === null || chatId === undefined) ? null : chatId,
     action_type: actionType || "img_flow",
-    source_type: sourceType || ""
+    source_type: sourceType || "direct_access"
   };
 
   try {
@@ -403,7 +403,7 @@ export async function streamCRMData(
     session_title: sessionTitle,
     chat_id: (chatId === null || chatId === undefined) ? null : chatId,
     action_type: actionType || "chat_flow",
-    source_type: sourceType || ""
+    source_type: sourceType || "direct_access"
   };
 
   try {
