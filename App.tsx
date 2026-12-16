@@ -17,6 +17,7 @@ const dataSources = [
   { ui_text: 'Member attributes', value: 'genai-service.us_crm_insight.CRMinsight_member_product_profile', description: 'ASUS member data (attributes, NPS)' },
   { ui_text: 'Product registration', value: 'genai-service.us_crm_insight.CRMinsight_product_registration', description: 'ASUS product data (OP, SYS product registration)' },
   { ui_text: 'EDM', value: 'genai-service.us_crm_insight.CRMinsight_edm_conversion', description: 'ASUS EDM-related data' },
+  { ui_text: "Voice Genio", value: 'genai-service.us_crm_insight.CRMinsight_voice_genio_log', description: 'Voice Genio-related data' }
 ];
 
 const INTRO_LINE_SETS = [
