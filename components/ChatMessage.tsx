@@ -39,11 +39,80 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, messageIndex, userNa
   const handleDownload = (data: any[], fileName: string) => {
     if (!data || data.length === 0) return;
     
-    const replacer = (key: any, value: any) => value === null ? '' : value;
-    const header = Object.keys(data[0]);
+    // --- 原本的 CSV 組裝（已停用）---
+    // const replacer = (key: any, value: any) => value === null ? '' : value;
+    // const header = Object.keys(data[0]);
+    // const csv = [
+    //   header.join(','),
+    //   ...data.map(row => header.map(fieldName => JSON.stringify(row[fieldName], replacer)).join(','))
+    // ].join('\r\n');
+
+    // --- 新版：BigQuery 風格巢狀展開 ---
+    // 物件 -> dot-path 欄位；物件陣列 -> 多列（同一筆內的各陣列依 index 並排對齊）；
+    // 父層純量只出現在該筆的第一列；第一欄「資料列」為每筆的序號。
+    type Flat = { keys: string[]; rows: Record<string, any>[] };
+
+    const expand = (obj: any, prefix: string): Flat => {
+      const keys: string[] = [];
+      const parts: Record<string, any>[][] = [];
+      const addKey = (k: string) => { if (!keys.includes(k)) keys.push(k); };
+
+      for (const [k, v] of Object.entries(obj ?? {})) {
+        const key = prefix ? `${prefix}.${k}` : k;
+        if (Array.isArray(v)) {
+          const rows: Record<string, any>[] = [];
+          for (const item of v) {
+            if (item !== null && typeof item === 'object') {
+              const sub = expand(item, key);
+              sub.keys.forEach(addKey);
+              rows.push(...sub.rows);
+            } else {
+              addKey(key);
+              rows.push({ [key]: item === null ? 'null' : item });
+            }
+          }
+          parts.push(rows);
+        } else if (v !== null && typeof v === 'object') {
+          const sub = expand(v, key);
+          sub.keys.forEach(addKey);
+          parts.push(sub.rows);
+        } else {
+          addKey(key);
+          // 巢狀欄位（有 prefix）的 null 輸出成字面 null；最上層的 null 維持空白
+          parts.push([{ [key]: v === null && prefix ? 'null' : v }]);
+        }
+      }
+
+      const n = Math.max(1, ...parts.map(p => p.length));
+      const rows = Array.from({ length: n }, (_, i) =>
+        Object.assign({}, ...parts.map(p => p[i] ?? {}))
+      );
+      return { keys, rows };
+    };
+
+    const cell = (v: any): string => {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'object') return JSON.stringify(v); // 理論上不會走到，保底
+      return String(v);
+    };
+
+    const esc = (v: any) => {
+      const s = cell(v);
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+
+    const ROW_NO = '資料列';
+    const header: string[] = [];
+    const outRows: Record<string, any>[] = [];
+    data.forEach((rec, idx) => {
+      const { keys, rows } = expand(rec, '');
+      keys.forEach(k => { if (!header.includes(k)) header.push(k); });
+      rows.forEach((r, i) => outRows.push(i === 0 ? { [ROW_NO]: idx + 1, ...r } : r));
+    });
+
     const csv = [
-      header.join(','),
-      ...data.map(row => header.map(fieldName => JSON.stringify(row[fieldName], replacer)).join(','))
+      [ROW_NO, ...header].map(esc).join(','),
+      ...outRows.map(r => [ROW_NO, ...header].map(h => esc(r[h])).join(','))
     ].join('\r\n');
 
     // Add UTF-8 BOM to fix Chinese character encoding issues in Excel
